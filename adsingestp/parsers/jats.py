@@ -994,7 +994,11 @@ class JATSParser(BaseBeautifulSoupParser):
                 subj_groups = []
             for sg in subj_groups:
                 subjects = []
-                if sg.get("subj-group-type", "") in ["toc-minor", "toc-heading"]:
+                if sg.get("subj-group-type", "") in ["toc-minor",
+                                                     "toc-heading",
+                                                     "article-type",
+                                                     "field",
+                                                     "overline"]:
                     subjects = sg.find_all("subject")
 
                 for k in subjects:
@@ -1008,6 +1012,7 @@ class JATSParser(BaseBeautifulSoupParser):
                                 "string": key,
                             }
                         )
+                    # Science/AAAS special handling
 
                 for k in sg.find_all("subject"):
                     if k.string == "Errata" or k.string == "Corrigendum":
